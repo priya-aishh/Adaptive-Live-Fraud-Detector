@@ -2,6 +2,24 @@
 
 A synthetic-data, shadow-mode bank fraud detection prototype. It does not connect to payment rails or act on an authorization. The active training source is Sparkov; IBM CCF is not used. The live scenario generator is a separate demonstration source.
 
+## Dashboard preview
+
+The screenshots show a synthetic shadow-mode demonstration. Run metrics are illustrative; no bank payment decision is executed.
+
+**Live command centre and transaction journey**
+
+![FraudShield dashboard overview with live run metrics and the end-to-end transaction journey](docs/dashboard/01-overview.png)
+
+**Risk signals, customer context and investigator queue**
+
+![Fraud intelligence, personal customer baseline, investigation queue and run evaluation](docs/dashboard/02-investigation.png)
+
+**Governed investigator memory**
+
+![Investigator feedback memory and proposed offline improvement review](docs/dashboard/03-learning-memory.png)
+
+See the [system design and bank pilot workflow](DESIGN.md) for the architecture, feature pipeline and protection boundaries.
+
 ## Workflow and model roles
 
 ```text
@@ -66,7 +84,7 @@ python3.13 -m unittest discover -s tests -q
 python3.13 scripts/demo.py
 ```
 
-Open `http://127.0.0.1:8765` and start a run without a key. Open a flagged case, enter a Gemini API key in its drawer, and request reasoning. Inspect transactions, record outcomes and draft a governed memory proposal after a finalized disagreement. The Sparkov replay button uses a deliberately selected 300-event later-period window for presentation; its metrics are not an unbiased full-period result. It requires the sorted CSVs in `data/processed`.
+Open the local dashboard URL printed by the server and start a run without a key. Open a flagged case, enter a Gemini API key in its drawer, and request reasoning. Inspect transactions, record outcomes and draft a governed memory proposal after a finalized disagreement. The Sparkov replay button uses a deliberately selected 300-event later-period window for presentation; its metrics are not an unbiased full-period result. It requires the sorted CSVs in `data/processed`.
 
 To reproduce the source processing and original training, download the Kaggle `fraudTrain.csv` and `fraudTest.csv` into `data/raw`, then run:
 
