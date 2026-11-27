@@ -1,0 +1,9 @@
+# Optional local Kafka simulation. Docker was unavailable in the authoring environment.
+services:
+  broker:
+    image: redpandadata/redpanda:v24.3.5
+    command: ["redpanda", "start", "--smp", "1", "--memory", "1G", "--reserve-memory", "0M", "--overprovisioned", "--node-id", "0", "--check=false", "--kafka-addr", "PLAINTEXT://0.0.0.0:9092", "--advertise-kafka-addr", "PLAINTEXT://localhost:9092"]
+    ports: ["127.0.0.1:9092:9092"]
+    volumes: ["redpanda_data:/var/lib/redpanda/data"]
+volumes:
+  redpanda_data:

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+~$*.docx
+data/raw/
+data/processed/
+data/*.sqlite3*
+data/feedback_review.json
+
+data/reports/
+
+# Local investigation data and private planning material
+data/
+FraudShield AI - Plan and System Design.docx

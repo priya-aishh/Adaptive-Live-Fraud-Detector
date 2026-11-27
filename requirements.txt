@@ -1,0 +1,5 @@
+numpy==2.2.6
+xgboost==3.1.2
+scikit-learn==1.7.2
+joblib==1.5.2
+certifi==2025.11.12

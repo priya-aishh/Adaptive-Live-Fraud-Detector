@@ -1,0 +1,40 @@
+{
+  "policy_version": "shadow-policy-v5",
+  "time_ranges": {
+    "train": [
+      "2019-01-01T00:00:18+00:00",
+      "2020-03-31T23:59:55+00:00"
+    ],
+    "validation": [
+      "2020-04-01T00:03:39+00:00",
+      "2020-06-21T12:13:37+00:00"
+    ],
+    "test": [
+      "2020-06-21T12:14:25+00:00",
+      "2020-12-31T23:59:34+00:00"
+    ]
+  },
+  "validation": {
+    "rows": 198982,
+    "fraud_rows": 1163,
+    "threshold": 0.22843,
+    "tp": 1016,
+    "fp": 974,
+    "fn": 147,
+    "precision": 0.51055,
+    "recall": 0.8736,
+    "alerts_per_1000": 10.001
+  },
+  "temporal_test": {
+    "rows": 555719,
+    "fraud_rows": 2145,
+    "threshold": 0.22843,
+    "tp": 1820,
+    "fp": 2862,
+    "fn": 325,
+    "precision": 0.38872,
+    "recall": 0.84848,
+    "alerts_per_1000": 8.425
+  },
+  "note": "Full shadow policy including anomaly and rules; Sparkov has no device graph."
+}
